@@ -4,14 +4,7 @@ permalink: /Students/
 tags: [tutoring, students, phd, tehsis]
 header:
 classes: wide
-mathjax: "true"
 ---
-
-# Openings for Students
-
-There are no openings at the moment
-
-
 
 # Students Supervision
 

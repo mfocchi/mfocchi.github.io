@@ -4,6 +4,7 @@ permalink: /Openings/
 layout: single
 author_profile: true
 ---
+ 
 
 <style>
   .openings { --op-accent: #1f5f8b; --op-line: rgba(127,127,127,.28); --op-soft: rgba(31,95,139,.06); }
@@ -141,7 +142,7 @@ author_profile: true
 <script>
 (function () {
   // Paste the URL of your deployed Google Apps Script web app here (see SETUP.md).
-  var ENDPOINT = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtb_6iLN6yZskk0Qq3k70cA7REhgBLUFoRAavzEf2VrfLPMYDrrpTLvLR4Tl8Lfua5/exec';
   var MAX_MB = 5;
 
   var form = document.getElementById('op-form');
@@ -193,7 +194,7 @@ author_profile: true
         fileName: file.name,
         fileBase64: await readAsBase64(file)
       };
-      var res = await fetch(https://script.google.com/macros/s/AKfycbwtb_6iLN6yZskk0Qq3k70cA7REhgBLUFoRAavzEf2VrfLPMYDrrpTLvLR4Tl8Lfua5/exec, {
+      var res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids a CORS preflight
         body: JSON.stringify(payload)
