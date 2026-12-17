@@ -87,6 +87,10 @@ Below, I summarize in greater detail the research topics I have been involved in
 
 </div>
 
+>   A brief presentation of my research work can be found  [here](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/ResearchPresentation.pdf)   
+
+>   Videos of my talks are collected on the [YouTube page]({{ '/YouTube/' | relative_url }})
+
 <section class="topic" id="topic-rl" markdown="1">
 
 ## Reinforcement Learning for Legged Robots
@@ -333,9 +337,7 @@ This feature provides unprecedented positioning accuracy when required while als
 
 </div>
 
->   A brief presentation of my research work can be found  [here](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/ResearchPresentation.pdf)   
-
->   Videos of my talks are collected on the [YouTube page]({{ '/YouTube/' | relative_url }})
+>   
 
 <script>
 (function () {
