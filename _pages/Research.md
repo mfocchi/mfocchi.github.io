@@ -38,13 +38,22 @@ mathjax: "true"
   text-decoration: none !important; padding: .4em .95em; border: 1px solid rgba(128,128,128,.5); border-radius: 999px; }
 .topic-link:hover { border-color: currentColor; background: rgba(128,128,128,.15); }
 .topic-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.topic-videos { list-style: none; margin: .4em 0 1.2em; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.1em 1em; }
+.topic-videos li { margin: 0; }
+.topic-videos a { color: inherit !important; text-decoration: none !important; display: block; font-size: .78em; line-height: 1.4; }
+.topic-videos .topic-vt { display: block; margin-top: .4em; }
+.topic-videos a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+.topic-thumb { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: rgba(128,128,128,.2); }
+.topic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.topic-thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2.6em; height: 1.8em; transform: translate(-50%,-50%); border-radius: .45em; background: rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 2l5 3-5 3z' fill='white'/%3E%3C/svg%3E") center / 1em no-repeat; }
+.topic-videos a:hover .topic-thumb::after, .topic-videos a:focus-visible .topic-thumb::after { background-color: #c00; }
 .topic-link svg { width: 1.25em; height: 1.25em; flex: none; }
 /* paper links: PDF / Video / BibTeX */
-.research-panel li > a, .bib-btn { display: inline-block; font: inherit; font-size: .72em; line-height: 1.4; color: inherit;
+:is(#research-journals, #research-conferences) li > a, .bib-btn { display: inline-block; font: inherit; font-size: .72em; line-height: 1.4; color: inherit;
   background: transparent; text-decoration: none; cursor: pointer; padding: .1em .65em; margin: .15em .1em 0 0;
   border: 1px solid rgba(128,128,128,.5); border-radius: 999px; opacity: .85; vertical-align: .1em; }
-.research-panel li > a:hover, .bib-btn:hover { opacity: 1; border-color: currentColor; }
-.research-panel li > a:focus-visible, .bib-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:is(#research-journals, #research-conferences) li > a:hover, .bib-btn:hover { opacity: 1; border-color: currentColor; }
+:is(#research-journals, #research-conferences) li > a:focus-visible, .bib-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .bib-all { font-size: .8em; margin: -.4em 0 1.2em; }
 #bib-dialog { width: min(46rem, calc(100vw - 2rem)); padding: 0; border: 1px solid rgba(128,128,128,.45);
   border-radius: 8px; background: #252a34; color: #eaeaea; }
@@ -64,7 +73,7 @@ mathjax: "true"
 
 # Research topics
 
-<div class="topic-tabbar" id="topic-tabbar" role="group" aria-label="Filter research topics" hidden><button type="button" data-topic="all" aria-pressed="true">All topics</button><button type="button" data-topic="rl" aria-pressed="false">Reinforcement learning</button><button type="button" data-topic="locomanipulation" aria-pressed="false">Loco-manipulation</button><button type="button" data-topic="agrifood" aria-pressed="false">Agrifood</button><button type="button" data-topic="optimization" aria-pressed="false">Numerical optimization</button><button type="button" data-topic="construction" aria-pressed="false">Construction</button><button type="button" data-topic="platforms" aria-pressed="false">Novel platforms</button></div>
+<div class="topic-tabbar" id="topic-tabbar" role="group" aria-label="Filter research topics" hidden><button type="button" data-topic="all" aria-pressed="true">All topics</button><button type="button" data-topic="rl" aria-pressed="false">Reinforcement learning</button><button type="button" data-topic="locomanipulation" aria-pressed="false">Loco-manipulation</button><button type="button" data-topic="agrifood" aria-pressed="false">Agrifood</button><button type="button" data-topic="optimization" aria-pressed="false">Numerical optimization</button><!-- <button type="button" data-topic="construction" aria-pressed="false">Construction</button> --><button type="button" data-topic="climbing" aria-pressed="false">Climbing robots</button><button type="button" data-topic="aerial" aria-pressed="false">Aerial robots</button></div>
 
 <p class="topic-links"><a class="topic-link" href="https://www.youtube.com/playlist?list=PLpppns-JGSyKlxNhpuYCevkTBI8-Apn-H"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>Research videos on YouTube</a></p>
 
@@ -127,6 +136,7 @@ Legged robots exhibit hybrid dynamics, and optimization of contact sequences is 
 
 </section>
 
+<!-- Construction topic hidden for now: remove these comment markers to show it again
 <section class="topic" id="topic-construction" markdown="1">
 
 ## Robotics Applied to Construction
@@ -140,20 +150,14 @@ This research proposes a framework to automate a large number of construction-si
 3. AI-driven navigation, coordination, and cooperation strategies
 
 </section>
+-->
 
-<section class="topic" id="topic-platforms" markdown="1">
+<section class="topic" id="topic-climbing" markdown="1">
 
-## Novel Robotic Platforms
+## Climbing Robots
+*(Theses: [Hardonk](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/thesis/Luca_Hardonk_thesis.pdf), [Malacarne](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/thesis/thesisMalacarne26.pdf), [Dalla Villa](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/thesis/Dalla_Villa_Andrea_Bachelor26.pdf))*
 
-In addition to theoretical research, I am actively involved in the prototyping and development of advanced robotic systems for a variety of applications.
-
-### ALPINE Rappelling Robot  
-*(Theses: [Hardonk](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/thesis/Luca_Hardonk_thesis.pdf), [Malacarne](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/thesis/thesisMalacarne26.pdf))*
-
-<p class="topic-links">
-<a class="topic-link" href="https://www.youtube.com/watch?v=ANr4rr6-7jc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>Watch the video</a>
-<a class="topic-link" href="https://github.com/alpine-robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>Project page</a>
-</p>
+<p class="topic-links"><a class="topic-link" href="https://github.com/alpine-robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>ALPINE project page</a></p>
 
 This research involves the development of robotic platforms combining rope-based locomotion and legged systems to address maintenance and inspection challenges in steep, remote, and hazardous environments.
 
@@ -165,7 +169,27 @@ The project required multidisciplinary expertise spanning mechanical design, pne
 
 Another research direction focuses on the development of a bi-level optimization framework combining genetic algorithms and nonlinear optimization for contact scheduling and optimal multi-jump planning of climbing robots. The approach addresses actuator limitations by decomposing large jumps into sequences of smaller feasible motions while accounting for obstacle avoidance and landing quality on complex vertical surfaces and meshes.
 
-### Cooperative Aerial Manipulation  
+### Videos
+
+<ul class="topic-videos" markdown="0">
+<li><a href="https://www.youtube.com/watch?v=ANr4rr6-7jc"><span class="topic-thumb"><img src="https://i.ytimg.com/vi/ANr4rr6-7jc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="topic-vt">Latest video on ALPINE</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=uGnkgwyiz4E"><span class="topic-thumb"><img src="https://i.ytimg.com/vi/uGnkgwyiz4E/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="topic-vt">Jump and attitude control</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=yUsPvjpKSzw"><span class="topic-thumb"><img src="https://i.ytimg.com/vi/yUsPvjpKSzw/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="topic-vt">Jump optimization</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=dRgj9493DnM"><span class="topic-thumb"><img src="https://i.ytimg.com/vi/dRgj9493DnM/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="topic-vt">First ALPINE project video</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=FqsREaoe-28"><span class="topic-thumb"><img src="https://i.ytimg.com/vi/FqsREaoe-28/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="topic-vt">ALPINE paper video</span></a></li>
+</ul>
+
+### Press
+
+- [Robot Spiderman ad alta quota](https://mag.unitn.it/innovazione/121728/robot-spiderman-ad-alta-quota) (UniTrento Mag)
+- [A spider-like robot to go where humans face danger: ALPINE's technology for mountain rescue and safety](https://www.knowledge-share.eu/en/news/a-spider-like-robot-to-go-where-humans-face-danger-alpines-technology-for-mountain-rescue-and-safety) (Knowledge Share)
+- [Un ragno-robot che si muove sulle pareti di roccia](https://www.ildolomiti.it/altra-montagna/attualita/2026/un-ragno-robot-che-si-muove-sulle-pareti-di-roccia-video-saltera-nellanfratto-irraggiungibile-dove-si-trova-il-ferito-il-nuovo-strumento-che-potrebbe-rivoluzionare-i-soccorsi-in-montagna) (L'AltraMontagna, il Dolomiti, 2026)
+
+</section>
+
+<section class="topic" id="topic-aerial" markdown="1">
+
+## Aerial Robots
 *(Thesis: [Sangiorgio](https://github.com/mfocchi/mfocchi.github.io/blob/master/_data/thesis/sangiorgioMscThesis.pdf))*
 
 **CO-FAST** (“Cooperative and Optimization-based Framework for Aerial Manipulation”) introduces a complete framework for the control and planning of cooperative aerial manipulation using swarms of drones connected to loads through motorized cables.
